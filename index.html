@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#171717">
+<meta name="description" content="Barang Menarik — Temukan produk unik, menarik, dan berguna.">
+<title>Barang Menarik — Temukan yang Menarik</title>
+
+<style>
+:root {
+  --black:#171717;
+  --gold:#c5a46d;
+  --cream:#f8f7f3;
+  --muted:#777;
+  --white:#fff;
+}
+
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body {
+  font-family:Arial,Helvetica,sans-serif;
+  color:var(--black);
+  background:var(--cream);
+}
+
+header {
+  background:white;
+  border-bottom:1px solid #eee;
+  padding:18px 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.logo {
+  font-size:21px;
+  font-weight:800;
+  letter-spacing:-1px;
+}
+
+.logo span {
+  color:var(--gold);
+}
+
+.header-label {
+  font-size:11px;
+  letter-spacing:2px;
+  color:var(--muted);
+}
+
+.hero {
+  background:var(--black);
+  color:white;
+  padding:65px 7% 70px;
+  text-align:center;
+}
+
+.hero-tag {
+  color:var(--gold);
+  font-size:11px;
+  letter-spacing:3px;
+  margin-bottom:18px;
+}
+
+.hero h1 {
+  font-family:Georgia,serif;
+  font-size:clamp(35px,7vw,58px);
+  font-weight:normal;
+  line-height:1.15;
+  max-width:700px;
+  margin:auto;
+}
+
+.hero h1 span {
+  color:var(--gold);
+  font-style:italic;
+}
+
+.hero p {
+  color:#c8c8c8;
+  font-size:14px;
+  line-height:1.8;
+  max-width:480px;
+  margin:20px auto 28px;
+}
+
+.search-box {
+  max-width:480px;
+  margin:auto;
+  display:flex;
+  background:white;
+  border-radius:5px;
+  padding:5px;
+}
+
+.search-box input {
+  flex:1;
+  min-width:0;
+  border:0;
+  outline:0;
+  padding:13px;
+  font-size:14px;
+}
+
+.search-box button {
+  background:var(--gold);
+  color:#171717;
+  border:0;
+  padding:0 19px;
+  border-radius:3px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.section {
+  padding:42px 6%;
+}
+
+.section-heading {
+  margin-bottom:22px;
+}
+
+.section-heading small {
+  color:var(--gold);
+  letter-spacing:2px;
+  font-size:10px;
+  font-weight:bold;
+}
+
+.section-heading h2 {
+  font-family:Georgia,serif;
+  font-size:27px;
+  font-weight:normal;
+  margin-top:7px;
+}
+
+.categories {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
+}
+
+.category {
+  background:white;
+  border:1px solid #eee;
+  border-radius:7px;
+  padding:19px 8px;
+  text-align:center;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.category:hover,
+.category.active {
+  border-color:var(--gold);
+  background:#fffdf8;
+}
+
+.category .symbol {
+  font-size:23px;
+  margin-bottom:9px;
+}
+
+.category p {
+  font-size:12px;
+  font-weight:600;
+}
+
+.catalog {
+  background:white;
+  min-height:350px;
+}
+
+.product-count {
+  color:var(--muted);
+  font-size:12px;
+  margin-top:8px;
+}
+
+.product-grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:18px;
+}
+
+.product-card {
+  background:white;
+  border:1px solid #eee;
+  border-radius:8px;
+  overflow:hidden;
+  transition:.2s;
+}
+
+.product-card:hover {
+  border-color:var(--gold);
+  transform:translateY(-3px);
+}
+
+.product-visual {
+  width:100%;
+  aspect-ratio:1/1;
+  background:linear-gradient(145deg,#f5f1e8,#e9e2d4);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  position:relative;
+}
+
+.product-visual img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+
+.image-placeholder {
+  color:#a88d5e;
+  text-align:center;
+  padding:15px;
+}
+
+.image-placeholder .symbol {
+  font-family:Georgia,serif;
+  font-size:52px;
+  line-height:1;
+  margin-bottom:12px;
+}
+
+.image-placeholder p {
+  font-size:10px;
+  letter-spacing:2px;
+}
+
+.product-info {
+  padding:15px;
+}
+
+.product-category {
+  color:#a48652;
+  font-size:10px;
+  letter-spacing:1px;
+  text-transform:uppercase;
+}
+
+.product-name {
+  font-size:15px;
+  line-height:1.5;
+  margin:8px 0;
+}
+
+.product-description {
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.6;
+  margin-bottom:12px;
+}
+
+.product-price {
+  font-weight:bold;
+  font-size:16px;
+  margin-bottom:13px;
+}
+
+.buy-button {
+  display:block;
+  text-align:center;
+  text-decoration:none;
+  background:var(--black);
+  color:white;
+  padding:12px;
+  border-radius:4px;
+  font-size:12px;
+  font-weight:bold;
+}
+
+.buy-button:hover {
+  background:var(--gold);
+  color:var(--black);
+}
+
+.unavailable {
+  display:block;
+  color:var(--muted);
+  font-size:11px;
+  padding:10px;
+  text-align:center;
+  background:var(--cream);
+  border-radius:4px;
+}
+
+.empty {
+  text-align:center;
+  padding:45px 15px;
+  border:1px dashed #ddd;
+  border-radius:7px;
+  color:var(--muted);
+}
+
+.empty .symbol {
+  font-size:35px;
+  margin-bottom:13px;
+}
+
+.empty h3 {
+  color:var(--black);
+  font-family:Georgia,serif;
+  font-size:21px;
+  font-weight:normal;
+  margin-bottom:9px;
+}
+
+.empty p {
+  font-size:13px;
+  line-height:1.7;
+}
+
+footer {
+  background:var(--black);
+  color:white;
+  padding:32px 6%;
+  text-align:center;
+}
+
+footer .logo {
+  margin-bottom:12px;
+}
+
+footer p {
+  color:#aaa;
+  font-size:12px;
+  line-height:1.8;
+}
+
+footer .copyright {
+  margin-top:22px;
+  padding-top:18px;
+  border-top:1px solid #333;
+  font-size:11px;
+}
+
+@media(max-width:650px) {
+  .product-grid {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:12px;
+  }
+
+  .product-info {
+    padding:11px;
+  }
+
+  .product-name {
+    font-size:13px;
+  }
+
+  .product-price {
+    font-size:14px;
+  }
+}
+
+@media(max-width:500px) {
+  header {
+    padding:16px 5%;
+  }
+
+  .header-label {
+    font-size:9px;
+  }
+
+  .hero {
+    padding:55px 6%;
+  }
+
+  .categories {
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .section {
+    padding:35px 5%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">BARANG<span>.</span>MENARIK</div>
+  <div class="header-label">CURATED FINDS</div>
+</header>
+
+<section class="hero">
+  <div class="hero-tag">WELCOME TO BARANG MENARIK</div>
+  <h1>Temukan Hal <span>Menarik</span> Setiap Hari.</h1>
+  <p>
+    Kumpulan pilihan produk menarik, unik, dan berguna
+    untuk menemani berbagai kebutuhanmu.
+  </p>
+
+  <div class="search-box">
+    <input id="search" type="search"
+      placeholder="Cari sesuatu yang menarik..."
+      aria-label="Cari produk">
+    <button id="searchButton">Cari</button>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-heading">
+    <small>EXPLORE COLLECTION</small>
+    <h2>Jelajahi Kategori</h2>
+  </div>
+
+  <div class="categories">
+    <button class="category active" data-category="Semua">
+      <div class="symbol">✦</div><p>Semua</p>
+    </button>
+    <button class="category" data-category="Elektronik">
+      <div class="symbol">⌘</div><p>Elektronik</p>
+    </button>
+    <button class="category" data-category="Fashion">
+      <div class="symbol">♧</div><p>Fashion</p>
+    </button>
+    <button class="category" data-category="Rumah Tangga">
+      <div class="symbol">⌂</div><p>Rumah Tangga</p>
+    </button>
+    <button class="category" data-category="Kecantikan">
+      <div class="symbol">✧</div><p>Kecantikan</p>
+    </button>
+    <button class="category" data-category="Otomotif">
+      <div class="symbol">⚙</div><p>Otomotif</p>
+    </button>
+    <button class="category" data-category="Hobi">
+      <div class="symbol">♡</div><p>Hobi</p>
+    </button>
+    <button class="category" data-category="Lainnya">
+      <div class="symbol">＋</div><p>Lainnya</p>
+    </button>
+  </div>
+</section>
+
+<section class="section catalog" id="catalog">
+  <div class="section-heading">
+    <small>OUR SELECTION</small>
+    <h2>Temuan Menarik</h2>
+    <p class="product-count" id="productCount">Memuat koleksi...</p>
+  </div>
+
+  <div class="product-grid" id="productGrid"></div>
+
+  <div class="empty" id="emptyState" hidden>
+    <div class="symbol">✧</div>
+    <h3 id="emptyTitle">Koleksi Segera Hadir</h3>
+    <p id="emptyMessage">
+      Kami sedang menyiapkan pilihan produk menarik.
+      Nantikan koleksi pertama Barang Menarik.
+    </p>
+  </div>
+</section>
+
+<footer>
+  <div class="logo">BARANG<span>.</span>MENARIK</div>
+  <p>Temukan inspirasi dan produk menarik dalam satu tempat.</p>
+  <div class="copyright">
+    © 2027 Barang Menarik. All Rights Reserved.
+  </div>
+</footer>
+
+<script>
+const productGrid = document.getElementById('productGrid');
+const emptyState = document.getElementById('emptyState');
+const emptyTitle = document.getElementById('emptyTitle');
+const emptyMessage = document.getElementById('emptyMessage');
+const productCount = document.getElementById('productCount');
+const searchInput = document.getElementById('search');
+
+let products = [];
+let activeCategory = 'Semua';
+
+async function loadProducts() {
+  try {
+    const response = await fetch('./products.json', {
+      cache:'no-store'
+    });
+
+    if (!response.ok) {
+      throw new Error('Database produk tidak ditemukan.');
+    }
+
+    const data = await response.json();
+
+    if (!Array.isArray(data)) {
+      throw new Error('Format database produk tidak valid.');
+    }
+
+    products = data;
+    renderProducts();
+
+  } catch (error) {
+    productGrid.replaceChildren();
+    productCount.textContent = 'Database belum dapat dimuat';
+    emptyState.hidden = false;
+    emptyTitle.textContent = 'Koleksi belum tersedia';
+    emptyMessage.textContent =
+      'Periksa file products.json dan jalankan website melalui server lokal.';
+  }
+}
+
+function formatPrice(price) {
+  const number = Number(price);
+
+  if (!Number.isFinite(number) || number < 0) {
+    return 'Lihat harga';
+  }
+
+  return new Intl.NumberFormat('id-ID', {
+    style:'currency',
+    currency:'IDR',
+    maximumFractionDigits:0
+  }).format(number);
+}
+
+function makeElement(tag, className, content) {
+  const element = document.createElement(tag);
+  if (className) element.className = className;
+  if (content !== undefined) element.textContent = content;
+  return element;
+}
+
+function safeUrl(value) {
+  if (typeof value !== 'string' || !value.trim()) return '';
+
+  try {
+    const url = new URL(value);
+    if (url.protocol === 'https:' || url.protocol === 'http:') {
+      return url.href;
+    }
+  } catch (error) {
+    return '';
+  }
+
+  return '';
+}
+
+function createProductImage(product) {
+  const visual = makeElement('div','product-visual');
+  const imageUrl = safeUrl(product.image);
+
+  if (imageUrl) {
+    const image = document.createElement('img');
+    image.alt = product.name || 'Foto produk';
+    image.loading = 'lazy';
+    image.src = imageUrl;
+
+    image.addEventListener('error', () => {
+      visual.replaceChildren(createPlaceholder());
+    });
+
+    visual.append(image);
+  } else {
+    visual.append(createPlaceholder());
+  }
+
+  return visual;
+}
+
+function createPlaceholder() {
+  const placeholder = makeElement('div','image-placeholder');
+  const symbol = makeElement('div','symbol','✧');
+  const caption = makeElement('p',null,'BARANG MENARIK');
+  placeholder.append(symbol,caption);
+  return placeholder;
+}
+
+function renderProducts() {
+  const keyword = searchInput.value.trim().toLowerCase();
+
+  const filtered = products.filter(product => {
+    const categoryMatch =
+      activeCategory === 'Semua' ||
+      product.category === activeCategory;
+
+    const searchable = [
+      product.name,
+      product.category,
+      product.description
+    ].filter(Boolean).join(' ').toLowerCase();
+
+    return categoryMatch && searchable.includes(keyword);
+  });
+
+  productGrid.replaceChildren();
+  productCount.textContent =
+    filtered.length + ' produk ditemukan';
+
+  if (filtered.length === 0) {
+    emptyState.hidden = false;
+
+    if (products.length === 0) {
+      emptyTitle.textContent = 'Koleksi Segera Hadir';
+      emptyMessage.textContent =
+        'Kami sedang menyiapkan pilihan produk menarik. Nantikan koleksi pertama Barang Menarik.';
+    } else {
+      emptyTitle.textContent = 'Produk tidak ditemukan';
+      emptyMessage.textContent =
+        'Coba kata pencarian atau kategori yang berbeda.';
+    }
+
+    return;
+  }
+
+  emptyState.hidden = true;
+
+  filtered.forEach(product => {
+    const card = makeElement('article','product-card');
+    const info = makeElement('div','product-info');
+
+    const category = makeElement(
+      'div','product-category',product.category || 'Lainnya'
+    );
+
+    const name = makeElement(
+      'h3','product-name',product.name || 'Produk tanpa nama'
+    );
+
+    const description = makeElement(
+      'p','product-description',product.description || ''
+    );
+
+    const price = makeElement(
+      'div','product-price',formatPrice(product.price)
+    );
+
+    info.append(category,name,description,price);
+
+    const linkUrl = safeUrl(product.affiliateUrl);
+
+    if (linkUrl) {
+      const button = makeElement('a','buy-button','Lihat Produk');
+      button.href = linkUrl;
+      button.target = '_blank';
+      button.rel = 'noopener noreferrer sponsored';
+      info.append(button);
+    } else {
+      info.append(
+        makeElement('div','unavailable','Link produk belum tersedia')
+      );
+    }
+
+    card.append(createProductImage(product),info);
+    productGrid.append(card);
+  });
+}
+
+document.querySelectorAll('.category').forEach(button => {
+  button.addEventListener('click', () => {
+    document.querySelectorAll('.category').forEach(item => {
+      item.classList.remove('active');
+    });
+
+    button.classList.add('active');
+    activeCategory = button.dataset.category;
+    renderProducts();
+  });
+});
+
+searchInput.addEventListener('input',renderProducts);
+
+document.getElementById('searchButton').addEventListener('click',() => {
+  renderProducts();
+  document.getElementById('catalog').scrollIntoView({
+    behavior:'smooth'
+  });
+});
+
+searchInput.addEventListener('keydown',event => {
+  if (event.key === 'Enter') {
+    document.getElementById('catalog').scrollIntoView({
+      behavior:'smooth'
+    });
+  }
+});
+
+loadProducts();
+</script>
+
+</body>
+</html>
